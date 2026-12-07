@@ -289,6 +289,7 @@ body.hc .stk{display:none!important}
 .trk i:after{content:"";position:absolute;top:5px;right:50%;width:100%;height:2px;background:currentColor;opacity:.5}.trk i:first-child:after{display:none}
 .trk i.on{opacity:1}.trk i.on:before{background:currentColor}</style>
 <script src="config.js"></script>
+<script>window.NOTIFY=function(type,restaurant,ref,message){try{fetch("/api/notify",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({type:type,restaurant:restaurant,ref:ref,message:message})}).catch(function(){})}catch(e){}};</script>
 <script>
 document.addEventListener("submit",function(e){var A=window.AARYA,f=e.target,AC=window.AC;if(!A||!A.url||!A.key||!AC||!f.classList)return;
 var kind=f.id==="cf"?"franchise":f.classList.contains("dl")?"delivery":f.classList.contains("bk")?"dine":"";if(!kind)return;
@@ -442,7 +443,7 @@ Q(".btn.go").onclick=function(){toForm()};A(".fk button").forEach(function(b){b.
 document.addEventListener("submit",function(e){var f=e.target,c=f.id==="cf";if(!c&&!f.classList.contains("bk"))return;e.preventDefault();e.stopPropagation();
 var v=A("input,select,textarea",f).map(function(x){return x.value.trim()}),o=c?Q("#cok"):Q(".ok",f),ref="AARYA-"+Math.random().toString(36).slice(2,6).toUpperCase(),ph=HQ,msg,w;
 if(c)msg="Aarya enquiry "+ref+"\n"+v[0]+" · "+v[1]+" · "+v[2]+"\n"+v[3]+" · "+v[4]+" · "+v[5]+"\n"+v[6];
-else{var id=f.closest("[id$=view]").id.replace("view",""),n=R.filter(function(r){return r.id===id})[0].name;ph=CFG[id].phone;var ex=window.AO?AO(id):"";msg="Table request "+ref+" at "+n+"\n"+v[0]+" · "+v[1]+"\n"+v[2]+" "+v[3]+" · "+v[4]+" guests\n"+v[5]+" · "+v[6]+(v[7]?"\n"+v[7]:"")+ex}
+else{var id=f.closest("[id$=view]").id.replace("view",""),n=R.filter(function(r){return r.id===id})[0].name;ph=CFG[id].phone;var ex=window.AO?AO(id):"";msg="Table request "+ref+" at "+n+"\n"+v[0]+" · "+v[1]+"\n"+v[2]+" "+v[3]+" · "+v[4]+" guests\n"+v[5]+" · "+v[6]+(v[7]?"\n"+v[7]:"")+ex;window.NOTIFY&&NOTIFY("dine",n,ref,msg)}
 var d=ph.replace(/\D/g,"");w=/^9627/.test(d)?'<a target="_blank" rel="noopener" href="https://wa.me/'+d+'?text='+encodeURIComponent(msg)+'">Confirm on WhatsApp</a>':"";
 o.style.display="block";o.innerHTML="<b>"+(c?"Enquiry ready":"Request ready")+'</b><span class="rf"><span>Reference</span> <span>'+ref+"</span></span><span>Send it to the team so they can confirm it with you.</span><div class=\"ac\">"+w+'<a href="tel:+'+d+'">Call to confirm</a></div>';
 o.scrollIntoView({behavior:"smooth",block:"nearest"})},true);
@@ -512,7 +513,7 @@ document.addEventListener("submit",function(e){var f=e.target;if(!f.classList||!
 var v=f.closest("[id$=view]"),id=v.id.replace("view",""),i=A("input,textarea",f).map(function(x){return x.value.trim()});if(!CN(id)||ALC(id))return;
 var ref="AARYA-"+Math.random().toString(36).slice(2,6).toUpperCase(),n=R.filter(function(r){return r.id===id})[0].name,sub=SUM(id),
 msg="Delivery order "+ref+" from "+n+"\n"+i[0]+" · "+i[1]+"\nAddress: "+i[2]+"\n\n"+items(id)+"\nSubtotal: "+M(sub)+"\nDelivery fee: "+M(FEE)+"\nTotal: "+M(sub+FEE)+(i[3]?"\nNotes: "+i[3]:"");
-fin(Q(".ok",f),"Order ready",ref,CFG[id].phone,msg)},true);
+window.NOTIFY&&NOTIFY("delivery",n,ref,msg);fin(Q(".ok",f),"Order ready",ref,CFG[id].phone,msg)},true);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lc");if(!b||!navigator.geolocation)return;var ta=Q("textarea",b.parentNode);
 navigator.geolocation.getCurrentPosition(function(p){ta.value+=(ta.value?"\n":"")+"https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude},function(){})});
 A(".fb").forEach(function(x){var d=document.createElement("div");d.className="qc";d.textContent="Scan to open";x.appendChild(d)});
